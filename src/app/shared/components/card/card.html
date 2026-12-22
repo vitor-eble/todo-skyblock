@@ -1,0 +1,124 @@
+<article
+  class="w-full min-w-0 overflow-hidden rounded-2xl border border-zinc-200 bg-white p-4 shadow-sm transition-shadow hover:shadow-md sm:p-5"
+>
+  <button
+    type="button"
+    class="group flex w-full min-w-0 items-center gap-3 bg-transparent p-0 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 focus-visible:ring-offset-2"
+    (click)="alternarCard()"
+    [attr.aria-expanded]="expandido"
+  >
+    <span
+      class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-zinc-100 text-zinc-600"
+    >
+      <fa-icon [icon]="icone" class="text-xl"></fa-icon>
+    </span>
+
+    <span class="min-w-0 flex-1">
+      <span
+        *ngIf="tarefa.type"
+        class="mb-1 block text-xs font-semibold uppercase tracking-wide text-zinc-700"
+      >
+        {{ tarefa.type }}
+      </span>
+
+      <span
+        class="block break-all text-base font-bold text-slate-800"
+      >
+        {{ tarefa.title }}
+      </span>
+
+      <span
+        *ngIf="tarefa.dataCriation as data"
+        class="mt-1 block text-xs text-slate-500"
+      >
+        Criado em {{ data | date:'dd/MM/yyyy' }}
+      </span>
+    </span>
+
+    <span
+      class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-slate-500 transition-colors group-hover:bg-slate-100"
+    >
+      <fa-icon
+        [icon]="expandido ? iconChevronUp : iconChevronDown"
+      ></fa-icon>
+    </span>
+  </button>
+
+  <p
+    *ngIf="tarefa.description"
+    class="mt-4 text-sm leading-relaxed text-slate-600"
+  >
+    {{ tarefa.description }}
+  </p>
+
+  <section class="mt-5">
+    <div class="mb-2 flex items-center justify-between gap-3">
+      <span class="text-sm font-medium text-slate-700">
+        Progresso
+      </span>
+
+      <span class="shrink-0 text-sm font-semibold text-zinc-700">
+        {{ subTarefasConcluidas }}/{{ totalSubtarefas }}
+      </span>
+    </div>
+
+    <div
+      class="h-2 w-full overflow-hidden rounded-full bg-zinc-100"
+      role="progressbar"
+      aria-label="Progresso das subtarefas"
+      [attr.aria-valuenow]="progresso"
+      aria-valuemin="0"
+      aria-valuemax="100"
+    >
+      <div
+        class="h-full rounded-full bg-emerald-500 transition-all duration-300 ease-out"
+        [style.width.%]="progresso"
+      ></div>
+    </div>
+  </section>
+
+  <section
+    *ngIf="expandido"
+    class="mt-5 border-t border-zinc-200 pt-4"
+  >
+    <h4 class="mb-2 text-sm font-semibold text-slate-700">
+      Sub objetivos
+    </h4>
+
+    <ng-container
+      *ngIf="totalSubtarefas > 0; else semSubtarefas"
+    >
+      <label
+        *ngFor="let sub of tarefa.subObjetivos"
+        class="flex min-h-11 cursor-pointer items-center gap-3 rounded-lg px-2 py-2 transition-colors hover:bg-slate-50"
+      >
+        <input
+          type="checkbox"
+          class="h-5 w-5 shrink-0 cursor-pointer rounded border-slate-300 accent-zinc-600 focus-visible:ring-2 focus-visible:ring-zinc-500"
+          [checked]="sub.completed"
+          (change)="alternarSubtarefa(
+            sub.id,
+            $any($event.target).checked
+          )"
+        />
+
+        <span
+          class="min-w-0 text-sm leading-relaxed"
+          [class.text-slate-400]="sub.completed"
+          [class.line-through]="sub.completed"
+          [class.text-slate-700]="!sub.completed"
+        >
+          {{ sub.title }}
+        </span>
+      </label>
+    </ng-container>
+
+    <ng-template #semSubtarefas>
+      <p
+        class="rounded-lg bg-slate-50 px-3 py-4 text-sm text-slate-500"
+      >
+        Nenhuma subtarefa adicionada.
+      </p>
+    </ng-template>
+  </section>
+</article>

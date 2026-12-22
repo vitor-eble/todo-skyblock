@@ -51,4 +51,33 @@ export class CriarTarefa {
   limparSubObjetivos(): void {
     this.subObjetivos = [];
   }
+
+  atualizarSubObjetivo(
+  tarefaId: number,
+  subtarefaId: number,
+  completed: boolean
+): void {
+  const tarefasAtualizadas = this.tarefasSubject.value.map(tarefa => {
+    if (tarefa.id !== tarefaId) {
+      return tarefa;
+    }
+
+    return {
+      ...tarefa,
+      subObjetivos: tarefa.subObjetivos.map(sub => {
+        if (sub.id !== subtarefaId) {
+          return sub;
+        }
+
+        return {
+          ...sub,
+          completed
+        };
+      })
+    };
+  });
+
+  this.tarefasSubject.next(tarefasAtualizadas);
+}
+
 }

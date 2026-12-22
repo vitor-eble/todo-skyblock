@@ -48,12 +48,16 @@ export class Inicio implements OnInit {
     this.criarTarefa.deletarObjetivo(id);
   }
 
-  atualizarSubObjetivo(
-    sub: SubObjetivos,
-    event: Event
-  ): void {
-    const checkbox = event.target as HTMLInputElement;
-    sub.completed = checkbox.checked;
+  handleSubtarefaAlterada(event: {
+    tarefaId: number;
+    subtarefaId: number;
+    completed: boolean;
+  }): void {
+    this.criarTarefa.atualizarSubObjetivo(
+      event.tarefaId,
+      event.subtarefaId,
+      event.completed
+    );
   }
 
 

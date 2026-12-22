@@ -1,10 +1,10 @@
 <div class="fixed inset-0 bg-black/40 z-40" *ngIf="menuAberto" (click)="fechar()">
-    <aside class="fixed p-4 top-0 left-0 w-2/3 h-full bg-zinc-100 shadow-lg z-50 transition-transform duration-300 flex flex-col gap-4 justify-between"
+    <aside class="fixed p-4 top-0 left-0 w-2/3 h-full bg-white shadow-lg z-50 transition-transform duration-300 flex flex-col gap-4 justify-between"
     (click)="$event.stopPropagation()"
-      [ngClass]="{ 
-        'translate-x-0': menuAberto, 
+      [ngClass]="{
+        'translate-x-0': menuAberto,
         '-translate-x-full': !menuAberto }"
-     
+
     >
         <div class="flex flex-col gap-4">
             <span class="flex items-center justify-between">
@@ -21,7 +21,7 @@
                 <a-router href="/home" aria-label="home" class="text-lg text-heading font-medium px-3 py-1.5">Home</a-router>
                 <div class="flex flex-col gap-2" *ngFor="let tipo of types">
                     <button class="flex w-full gap-4 text-lg text-heading active:bg-zinc-300 px-3 py-1.5 active:rounded-md active:shadow-md transition-all duration-100"
-                    (click)="selecionarTipoObjetivo(tipo)" 
+                    (click)="selecionarTipoObjetivo(tipo)"
                     type="button"
                     [title]="getTipoNome(tipo.name)"
                     >

@@ -1,19 +1,17 @@
 import { IconDefinition } from '@fortawesome/fontawesome-svg-core';
 
 import {
-  faHammer,
+  faGem,
   faFire,
   faSkull,
   faFish,
   faWheatAwn,
-  faGem,
 } from '@fortawesome/free-solid-svg-icons';
 
 export const tipoIcons: Record<string, IconDefinition> = {
-  mining: faHammer,
+  mining: faGem,
   blaze: faFire,
   eman: faSkull,
   fishing: faFish,
   farming: faWheatAwn,
-  mp: faGem
 };

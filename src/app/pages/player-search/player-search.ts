@@ -4,12 +4,12 @@ import { FaIconLibrary } from '@fortawesome/angular-fontawesome';
 import { faEnvelope, faLock } from '@fortawesome/free-solid-svg-icons';
 
 @Component({
-  selector: 'app-login',
+  selector: 'app-player-search',
   standalone: false,
-  templateUrl: './login.html',
-  styleUrl: './login.css',
+  templateUrl: './player-search.html',
+  styleUrl: './player-search.css',
 })
-export class Login {
+export class PlayerSearchComponent {
   faEnvelope = faEnvelope;
   faLock = faLock;
 

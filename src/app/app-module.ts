@@ -13,14 +13,15 @@ import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
 import { CommonModule } from '@angular/common';
 import { HttpClientModule } from '@angular/common/http';
-import { Login } from './pages/login/login';
+import { PlayerSearchComponent } from './pages/player-search/player-search';
 import { InputComponent } from './shared/components/input-component/input-component';
 import { MenuLateral } from './shared/components/menu-lateral/menu-lateral';
 import { CriarObjetivo } from './shared/components/criar-objetivo/criar-objetivo';
 import { Inicio } from './pages/inicio/inicio';
+import { Card } from './shared/components/card/card';
 
 @NgModule({
-  declarations: [App, Home, Login, InputComponent, MenuLateral, CriarObjetivo, Inicio],
+  declarations: [App, Home, PlayerSearchComponent, InputComponent, MenuLateral, CriarObjetivo, Inicio, Card],
   imports: [
     BrowserModule,
     AppRoutingModule,
