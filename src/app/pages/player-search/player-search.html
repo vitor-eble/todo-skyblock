@@ -49,13 +49,36 @@
 </ion-content>
 
  -->
-<div class="p-4 h-dvh">
+<div class="p-4 h-dvh flex flex-col gap-36">
   <ion-header [translucent]="true" class="ion-no-border">
     <ion-toolbar>
       <ion-title class="text-2xl font-bold text-heading tracking-wide">
-        <img src="logo-transparente.png" alt="SkyTrack Logo" class="h-16 w-auto"/>
+        <span class="flex items-center gap-1">
+          <img src="logo-transparente.png" alt="SkyTrack Logo" class="h-12 w-auto"/>
+          <span class="text-xl font-bold tracking-wide text-zinc-800">SkyTrack</span>
+        </span>
       </ion-title>
     </ion-toolbar>
   </ion-header>
+  <ion-content>
+    <div class="flex flex-col gap-8">
+      <div class="w-full gap-10 flex flex-col p-4">
+        <div class="flex flex-col gap-1 h-full">
+          <h2 class="text-2xl font-semibold text-zinc-800 ">Player Search</h2>
+          <p class="text-zinc-800 text-sm">explore your skyblock statistics and more!</p>
+        </div>
+        <label for="" class="w-full bg-zinc-100 p-4 rounded-lg shadow-md flex items-center ">
+          <input type="text" placeholder="search for a player..." class="p-2 w-4/5 outline-none text-zinc-800  placeholder:text-zinc-500" />
+          <button class="w-1/5" (click)="searchPlayer()">
+            <fa-icon [icon]="faSearch" class="text-zinc-500 text-lg  flex justify-center items-center"></fa-icon>
+          </button>
+        </label>
+      </div>
+      <div class="w-full h-0.5 bg-zinc-300"></div>
+      <div>
+        <h3 class="text-xl font-medium text-zinc-800">recent players</h3>
+      </div>
+    </div>
+  </ion-content>
 </div>
 
