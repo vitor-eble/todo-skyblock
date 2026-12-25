@@ -1,11 +1,14 @@
 <div class="h-screen flex flex-col overflow-hidden">
-  <ion-header>
+  <ion-header >
     <ion-toolbar>
-      <span class="flex items-center">
+      <span class="flex items-center justify-between">
+        <span class="flex items-center gap-1 px-4">
+          <img src="logo-transparente.png" alt="SkyTrack Logo" class="h-12 w-auto"/>
+          <span class="text-xl font-bold tracking-wide text-zinc-800">SkyTrack</span>
+        </span>
         <button aria-label="open-menu" type-button (click)="toggleMenu()">
           <fa-icon [icon]="faBars" class="text-3xl text-heading px-4"></fa-icon>
         </button>
-        <ion-title class="text-2xl font-semibold  tracking-wide">SkyTrack</ion-title>
       </span>
     </ion-toolbar>
   </ion-header>
