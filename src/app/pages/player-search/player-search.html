@@ -68,8 +68,8 @@
           <p class="text-zinc-800 text-sm">explore your skyblock statistics and more!</p>
         </div>
         <label for="" class="w-full bg-zinc-100 p-4 rounded-lg shadow-md flex items-center ">
-          <input type="text" placeholder="search for a player..." class="p-2 w-4/5 outline-none text-zinc-800  placeholder:text-zinc-500" />
-          <button class="w-1/5" (click)="searchPlayer()">
+          <input type="text" placeholder="search for a player..." class="p-2 w-4/5 outline-none text-zinc-800  placeholder:text-zinc-500" [(ngModel)]="playerName"/>
+          <button class="w-11 h-11" (click)="searchPlayer()">
             <fa-icon [icon]="faSearch" class="text-zinc-500 text-lg  flex justify-center items-center"></fa-icon>
           </button>
         </label>

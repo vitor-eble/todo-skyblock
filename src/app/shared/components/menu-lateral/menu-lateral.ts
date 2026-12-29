@@ -7,6 +7,7 @@ import { IconDefinition } from '@fortawesome/free-solid-svg-icons';
 import { TypeIcon } from '../../models/typeIconModel';
 import { tipoIcons } from '../../icons/typeIcon';
 import { TypesObjectives } from '../../services/types-objectives';
+import { PlayerSerach } from '../../services/player-serach';
 
 
 @Component({
@@ -25,6 +26,8 @@ export class MenuLateral {
   typesIcons: Record<string, IconDefinition> = tipoIcons;
   types$!: Observable<TypeIcon[]>
 
+  playerName: string = '';
+
   faXmark = faXmark;
   faGear = faGear;
 
@@ -32,9 +35,13 @@ export class MenuLateral {
     private cdr: ChangeDetectorRef,
     private typesObjectivesService: TypesObjectives,
     private faIconLibrary: FaIconLibrary,
+    private playerSearchService: PlayerSerach
   ){
     this.faIconLibrary.addIcons(faXmark, faGear);
     this.types$ = this.typesObjectivesService.getTypesObjectives();
+    this.playerSearchService.playerName$.subscribe(name => {
+      this.playerName = name;
+    });
   }
 
   ngOnInit(){
